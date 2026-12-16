@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net10.0-windows</TargetFramework>
+<OutputType>WinExe</OutputType>
+<UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+<Nullable>enable</Nullable><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+<SelfContained>true</SelfContained><Version>1.5.1</Version>
+<AssemblyName>JullyApi</AssemblyName><Product>JullyApi</Product><ApplicationIcon>gateway.ico</ApplicationIcon>
+</PropertyGroup>
+<ItemGroup><Resource Include="brand.png"/><FrameworkReference Include="Microsoft.AspNetCore.App"/><Compile Remove="Setup.cs"/></ItemGroup>
+<PropertyGroup Condition="'$(Smoke)'=='true'"><DefineConstants>$(DefineConstants);SMOKE</DefineConstants><StartupObject>Smoke</StartupObject><OutputType>Exe</OutputType></PropertyGroup>
+<ItemGroup Condition="'$(Smoke)'!='true'"><Compile Remove="Smoke.cs;PlanTests.cs"/></ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+
+
